@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[TEST] Hello Glasses</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 0.85rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+      flex-shrink: 0;
+    }
+    .dot.green  { background: #4ade80; }
+    .dot.yellow { background: #facc15; }
+    .dot.red    { background: #f87171; }
+
+    .kv { font-size: 0.85rem; margin-bottom: 6px; color: #aaa; }
+    .kv span { color: #e0e0e0; }
+
+    button {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+    button:hover { border-color: #4ade80; color: #4ade80; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #log {
+      font-size: 0.78rem;
+      font-family: monospace;
+      background: #0d0d0d;
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      padding: 12px;
+      height: 200px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+    .log-ok   { color: #4ade80; }
+    .log-warn { color: #facc15; }
+    .log-err  { color: #f87171; }
+    .log-info { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+
+  <h1>[TEST] Hello Glasses</h1>
+  <div class="subtitle">Even Hub WebView smoke test — even-hub-test workspace</div>
+
+  <!-- Bridge status -->
+  <div class="card">
+    <h2>Bridge Status</h2>
+    <div class="status-row">
+      <div class="dot" id="bridge-dot"></div>
+      <span id="bridge-status">Initializing...</span>
+    </div>
+  </div>
+
+  <!-- User info -->
+  <div class="card">
+    <h2>User Info</h2>
+    <div class="kv">UID: <span id="user-uid">—</span></div>
+    <div class="kv">Name: <span id="user-name">—</span></div>
+    <div class="kv">Country: <span id="user-country">—</span></div>
+  </div>
+
+  <!-- Device status -->
+  <div class="card">
+    <h2>Device (G1 Glasses)</h2>
+    <div class="status-row">
+      <div class="dot" id="device-dot"></div>
+      <span id="device-connect">—</span>
+    </div>
+    <div class="kv">Model: <span id="device-model">—</span></div>
+    <div class="kv">Battery: <span id="device-battery">—</span></div>
+    <div class="kv">Wearing: <span id="device-wearing">—</span></div>
+  </div>
+
+  <!-- Actions -->
+  <div class="card">
+    <h2>Send to Glasses</h2>
+    <button id="btn-hello" disabled>Send "Hello World"</button>
+    <button id="btn-status" disabled>Update Status Text</button>
+    <button id="btn-rebuild" disabled>Rebuild Page</button>
+  </div>
+
+  <!-- Log -->
+  <div class="card">
+    <h2>Log</h2>
+    <div id="log"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

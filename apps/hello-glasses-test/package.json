@@ -1,0 +1,18 @@
+{
+  "name": "hello-glasses-test",
+  "version": "0.1.0",
+  "description": "[TEST APP] Minimal web app for Even Hub WebView — smoke test for G1 glasses",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --host",
+    "build": "vite build",
+    "preview": "vite preview --port 5173 --host"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.7"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

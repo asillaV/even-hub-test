@@ -1,0 +1,31 @@
+{
+  "name": "even-hub-test",
+  "version": "0.1.0",
+  "description": "Development workspace for Even Realities G1 smart glasses apps via Even Hub",
+  "private": true,
+  "engines": {
+    "node": ">=18",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "dev": "echo \"[dev] No app selected. Run: npm run dev --workspace=apps/<app-name>\"",
+    "start": "echo \"[start] No app selected. Run: npm start --workspace=apps/<app-name>\"",
+    "setup": "node scripts/setup.js",
+    "check-env": "node scripts/check-env.js",
+    "lint": "eslint . --ext .js,.ts,.jsx,.tsx --ignore-path .gitignore",
+    "test": "echo \"[test] No tests configured yet. Add test runner per app.\""
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {},
+  "keywords": [
+    "even-realities",
+    "even-hub",
+    "smart-glasses",
+    "g1",
+    "wearable"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}
